@@ -55,16 +55,22 @@ h2{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,4vw,48px);line-he
 .work figcaption{padding:14px 16px 16px}
 .work figcaption b{display:block;font-size:16px}
 .work figcaption span{color:var(--muted);font-size:14px}
-.video-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.video-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 .video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.video-card video{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
-.video-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000;cursor:pointer}
+.video-card video{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#171412}
+.video-card video.is-portrait{max-height:620px}
+.video-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#171412;cursor:pointer}
+.expand-video{display:block;margin-top:10px;background:transparent;color:var(--bronze2);border:1px solid #4a4038;border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.video-lightbox{border:0;background:rgba(10,9,8,.96);padding:0;max-width:min(1000px,96vw);width:100%}
+.video-lightbox video{display:block;width:100%;max-height:84vh;object-fit:contain;background:#000}
+.video-lightbox p{color:var(--text);padding:12px 18px;margin:0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.video-lightbox button{background:transparent;color:var(--text);border:1px solid #555;padding:6px 12px;border-radius:999px;cursor:pointer}
 .video-card figcaption{padding:14px 16px 16px}
 .video-card figcaption b{display:block;font-size:16px}
 .video-card figcaption span{color:var(--muted);font-size:14px}
 .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
-.portrait{aspect-ratio:3/4;border-radius:var(--radius);overflow:hidden;background:#2a241f;border:1px solid var(--line)}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait{border-radius:var(--radius);overflow:hidden;background:#2a241f;border:1px solid var(--line)}
+.portrait img{width:100%;height:auto;object-fit:contain}
 .about p{color:#d8d0c4}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .facts b{font-family:"Cormorant Garamond",serif;font-size:32px;display:block;line-height:1}
@@ -85,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
 .lightbox img{width:100%;max-height:82vh;object-fit:contain;background:#000}
 .lightbox p{color:var(--text);padding:12px 18px;margin:0;display:flex;justify-content:space-between;gap:16px}
 .lightbox button{background:transparent;color:var(--text);border:1px solid #555;padding:6px 12px;border-radius:999px;cursor:pointer}
-#works,.hero-photo{display:none}
+.hero-photo{display:none}
 #docs{padding:34px 0}
 #docs h2{font-size:30px}
 #docs .section-intro{margin-bottom:16px;font-size:15px}
@@ -100,8 +106,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
 .reveal-zoom.is-visible{transform:scale(1)}
 .hero-photo img{transform:scale(1.1);transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
 .hero-photo.is-visible img{transform:scale(1)}
-.portrait img{transform:scale(1.08);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
-.portrait.is-visible img{transform:scale(1)}
+.portrait img{transform:none}
 .work-photo img{transform:scale(1.12);transition:transform 1s cubic-bezier(.22,1,.36,1)}
 .work.is-visible .work-photo img{transform:scale(1)}
 .work:hover .work-photo img{transform:scale(1.05)}
@@ -117,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
     <!-- ЗАМЕНИТЕ: имя мастера в шапке -->
     <a class="brand" href="#top">Владимир <span>· ремонт и декор</span></a>
     <nav class="nav-links" aria-label="Основная навигация">
-      <a href="#videos">Видео</a><a href="#about">О мастере</a><a href="#contacts">Контакты</a><a href="#docs">Документы</a>
+      <a href="#works">Фото</a><a href="#videos">Видео</a><a href="#about">О мастере</a><a href="#contacts">Контакты</a><a href="#docs">Документы</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
     <a class="btn" href="#contacts">Связаться</a>
@@ -131,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
         <!-- ЗАМЕНИТЕ: заголовок, подзаголовок и фото ниже -->
         <p class="hero-note">Декор стен · Капитальный ремонт</p>
         <h1>Стены, которые <em>хочется трогать</em> руками</h1>
-        <p class="lead">[Мастер по ремонту с многолетним опытом: беру на себя весь цикл отделки квартир и частных домов. Создаю уникальные интерьеры с помощью декоративной штукатурки и художественных фресок, работаю строго по договору и без посредников.]</p>
+        <p class="lead">Делаю декоративную отделку стен и капитальный ремонт квартир и домов. Работаю аккуратно, обсуждаю задачу заранее и довожу объект до готового результата.</p>
         <div class="hero-actions">
           <a class="btn" href="#videos">Смотреть видео</a>
           <a class="btn btn-ghost" href="#contacts">Обсудить проект</a>
@@ -144,30 +149,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
       </div>
     </div>
     <div class="services reveal">
-      <div class="service"><h3>Декор стен</h3><p>[Опишите здесь: декоративная штукатурка, микроцемент, фрески, панно, покраска. 2–3 предложения.]</p></div>
-      <div class="service"><h3>Капитальный ремонт</h3><p>[Опишите здесь: полный ремонт квартир и домов, черновые и чистовые работы, сроки и гарантия. 2–3 предложения.]</p></div>
+      <div class="service"><h3>Декор стен</h3><p>Декоративная штукатурка и фактурные покрытия для квартир, домов и коммерческих помещений. Помогу подобрать материал, цвет и фактуру под интерьер и освещение.</p></div>
+      <div class="service"><h3>Капитальный ремонт</h3><p>Полный ремонт помещений: подготовка поверхностей, черновые и чистовые работы, отделка стен и потолков. Объём, сроки и стоимость обсуждаем до начала работ.</p></div>
     </div>
   </section>
 
   <section id="works" class="wrap">
-    <h2>Работы</h2>
-    <div class="gallery">
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-01.jpg" alt="Работа 1"></div><figcaption><b>[Название работы 1]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-02.jpg" alt="Работа 2"></div><figcaption><b>[Название работы 2]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-03.jpg" alt="Работа 3"></div><figcaption><b>[Название работы 3]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-04.jpg" alt="Работа 4"></div><figcaption><b>[Название работы 4]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-05.jpg" alt="Работа 5"></div><figcaption><b>[Название работы 5]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-06.jpg" alt="Работа 6"></div><figcaption><b>[Название работы 6]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-07.jpg" alt="Работа 7"></div><figcaption><b>[Название работы 7]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-08.jpg" alt="Работа 8"></div><figcaption><b>[Название работы 8]</b><span>[Материал / объект, год]</span></figcaption></figure>
-      <figure class="work reveal"><div class="work-photo"><img src="images/work-09.jpg" alt="Работа 9"></div><figcaption><b>[Название работы 9]</b><span>[Материал / объект, год]</span></figcaption></figure>
-    </div>
+    <h2>Фото работ</h2>
+    <p class="section-intro" id="photo-count">Фотографии выполненных работ. Нажмите на фото, чтобы посмотреть крупнее.</p>
+    <div class="video-gallery" id="photo-gallery"></div>
   </section>
 
   <section id="videos" class="wrap">
     <h2>Видео работ</h2>
     <p class="section-intro" id="video-count">Загружаю видео…</p>
     <div class="video-gallery" id="video-gallery"></div>
+    <p style="color:var(--muted);font-size:14px;margin-top:18px">Вертикальные видео открываются вертикально, без поворота экрана. Для просмотра крупно нажмите кнопку под видео.</p>
   </section>
 
   <section id="about" class="wrap">
@@ -176,8 +173,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
       <div class="about reveal">
         <h2>О мастере</h2>
         <!-- ЗАМЕНИТЕ: вставьте сюда свою биографию -->
-        <p>[Здесь будет ваша биография. Напишите, как пришли в профессию, чему учились, какие материалы и стили любите, как строите работу с клиентом.]</p>
-        <p>[Второй абзац — по желанию: про подход, гарантию, выезд и замеры.]</p>
+        <p>Меня зовут Владимир. Я занимаюсь декором стен и капитальным ремонтом в Петропавловске-Камчатском. За 30 лет работы выполнил несколько сотен объектов — от отдельных декоративных стен до полного ремонта помещений.</p>
+        <p>В работе важны аккуратность, понятные договорённости и внимание к деталям. Перед началом обсудим задачу, подберём материалы и определим объём работ, чтобы результат соответствовал ожиданиям.</p>
         <div class="facts">
           <div><b>30</b><span>лет опыта</span></div>
           <div><b>Несколько сотен</b><span>готовых объектов</span></div>
@@ -199,20 +196,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
 
   <section id="docs" class="wrap">
     <h2>Документы</h2>
-    <p class="section-intro">Реквизиты индивидуального предпринимателя. Файлы положите в папку <code>docs/</code> — ссылки ниже заработают сами.</p>
+    <p class="section-intro">Работаю как индивидуальный предприниматель. Реквизиты и документы для оформления работ предоставляю по запросу.</p>
     <div class="docs reveal">
       <table>
-        <tr><td>Индивидуальный предприниматель</td><td>[ФИО полностью]</td></tr>
-        <tr><td>ИНН</td><td>[000000000000]</td></tr>
-        <tr><td>ОГРНИП</td><td>[000000000000000]</td></tr>
-        <tr><td>Адрес / телефон</td><td>[Адрес], [телефон]</td></tr>
+        <tr><td>Индивидуальный предприниматель</td><td>Владимир Барановский</td></tr>
+        <tr><td>Город работы</td><td>Петропавловск-Камчатский</td></tr>
+        <tr><td>Телефон</td><td>+7 999 206-24-16</td></tr>
+        <tr><td>Реквизиты</td><td>Предоставляются по запросу перед началом работ</td></tr>
       </table>
-      <div class="doc-links">
-        <a href="docs/requisites.pdf">Реквизиты (PDF)</a>
-        <a href="docs/contract.pdf">Договор (PDF)</a>
-        <a href="docs/privacy.pdf">Политика конфиденциальности (PDF)</a>
-      </div>
-      <p style="color:var(--muted);font-size:14px;margin:18px 0 0">Если файла ещё нет, ссылка покажет ошибку — просто добавьте файл с таким же именем в папку docs/.</p>
     </div>
   </section>
 </main>
@@ -222,6 +213,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);f
 </footer>
 
 <dialog class="lightbox" id="lightbox"><img id="lightbox-img" alt=""><p><span id="lightbox-caption"></span><button id="lightbox-close" type="button">Закрыть</button></p></dialog>
+<dialog class="video-lightbox" id="video-lightbox"><video id="video-lightbox-video" controls playsinline></video><p><span>Видео работы</span><button id="video-lightbox-close" type="button">Закрыть</button></p></dialog>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -239,7 +231,15 @@ document.querySelectorAll('.contacts .reveal').forEach(function(el,i){el.style.t
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 // Видео работ: список берётся из videos.json, чтобы не править HTML под каждое видео
 var FALLBACK_VIDEOS=["21791713397310.mp4","21793071368766.mp4","21793075759678.mp4","21793100204606.mp4","21793122355774.mp4","21793167182398.mp4","21793191496254.mp4","21793253231166.mp4","21793305594430.mp4","21793535429182.mp4","21793556662846.mp4","21793831258686.mp4","21794043005502.mp4","21794098055742.mp4","21794113325630.mp4","21794149042750.mp4","21794153040446.mp4","21794172635710.mp4","21794193934910.mp4","21794228603454.mp4","21794261371454.mp4","21794287389246.mp4","21794315635262.mp4","21794329463358.mp4","21794348534334.mp4","21794348730942.mp4","21794382219838.mp4","21794384775742.mp4"];
-function renderVideos(list){var g=document.getElementById('video-gallery'),c=document.getElementById('video-count');if(!g)return;g.innerHTML='';if(!list||!list.length){if(c)c.textContent='Пока нет работ — добавьте файлы в папку videos/ и их имена в videos.json.';return}if(c)c.textContent=list.length+' работ — нажмите, чтобы посмотреть.';list.forEach(function(name,i){var f=document.createElement('figure');f.className='video-card reveal';f.style.transitionDelay=(i%3*90)+'ms';var isImage=/\.(jpe?g|png|webp|gif|bmp)$/i.test(name);if(isImage){var im=document.createElement('img');im.src='videos/'+name;im.alt='Работа '+(i+1);im.loading='lazy';im.addEventListener('click',function(){var d=document.getElementById('lightbox'),b2=document.getElementById('lightbox-img'),c2=document.getElementById('lightbox-caption');if(d&&b2){b2.src=im.src;b2.alt=im.alt;if(c2)c2.textContent='Работа '+(i+1);d.showModal()}});f.appendChild(im)}else{var v=document.createElement('video');v.src='videos/'+name;v.controls=true;v.preload='metadata';v.playsInline=true;v.setAttribute('aria-label','Видео работы '+(i+1));f.appendChild(v)}var cap=document.createElement('figcaption');var b=document.createElement('b');b.textContent=(isImage?'Фото ':'Видео ')+(i+1);cap.appendChild(b);f.appendChild(cap);g.appendChild(f);io.observe(f)})}
+function renderVideos(list){var g=document.getElementById('video-gallery'),c=document.getElementById('video-count');if(!g)return;g.innerHTML='';if(!list||!list.length){if(c)c.textContent='Пока нет работ — добавьте файлы в папку videos/ и их имена в videos.json.';return}if(c)c.textContent=list.length+' работ — нажмите, чтобы посмотреть.';list.forEach(function(name,i){var f=document.createElement('figure');f.className='video-card reveal';f.style.transitionDelay=(i%3*90)+'ms';var isImage=/\.(jpe?g|png|webp|gif|bmp)$/i.test(name);if(isImage){var im=document.createElement('img');im.src='videos/'+name;im.alt='Работа '+(i+1);im.loading='lazy';im.addEventListener('click',function(){var d=document.getElementById('lightbox'),b2=document.getElementById('lightbox-img'),c2=document.getElementById('lightbox-caption');if(d&&b2){b2.src=im.src;b2.alt=im.alt;if(c2)c2.textContent='Работа '+(i+1);d.showModal()}});f.appendChild(im)}else{var v=document.createElement('video');v.src='videos/'+name;v.controls=true;v.preload='metadata';v.playsInline=true;v.setAttribute('controlsList','nofullscreen');v.disablePictureInPicture=true;v.addEventListener('loadedmetadata',function(){if(v.videoWidth&&v.videoHeight){v.style.aspectRatio=v.videoWidth+' / '+v.videoHeight;if(v.videoHeight>v.videoWidth)v.classList.add('is-portrait')}});v.setAttribute('aria-label','Видео работы '+(i+1));f.appendChild(v)}var cap=document.createElement('figcaption');var b=document.createElement('b');b.textContent=(isImage?'Фото ':'Видео ')+(i+1);cap.appendChild(b);if(!isImage){var ex=document.createElement('button');ex.type='button';ex.className='expand-video';ex.textContent='Смотреть крупно';ex.addEventListener('click',function(){openVideoLightbox(name)});cap.appendChild(ex)}f.appendChild(cap);g.appendChild(f);io.observe(f)})}
+function openVideoLightbox(name){var d=document.getElementById('video-lightbox'),v=document.getElementById('video-lightbox-video');if(!d||!v)return;v.src='videos/'+name;v.playsInline=true;d.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){})}
+var videoDlg=document.getElementById('video-lightbox'),videoDlgVideo=document.getElementById('video-lightbox-video');
+function closeVideoLightbox(){if(videoDlgVideo){videoDlgVideo.pause();videoDlgVideo.removeAttribute('src');videoDlgVideo.load()}if(videoDlg&&videoDlg.open)videoDlg.close()}
+document.getElementById('video-lightbox-close').addEventListener('click',closeVideoLightbox);
+videoDlg.addEventListener('click',function(e){if(e.target===videoDlg)closeVideoLightbox()});
+videoDlg.addEventListener('cancel',function(){if(videoDlgVideo)videoDlgVideo.pause()});
+function renderPhotos(list){var g=document.getElementById('photo-gallery'),c=document.getElementById('photo-count');if(!g)return;g.innerHTML='';if(!list||!list.length){if(c)c.textContent='Фотографии работ скоро появятся здесь. А пока посмотрите видео работ ниже.';return}if(c)c.textContent=list.length+' фото — нажмите, чтобы посмотреть крупнее.';list.forEach(function(name,i){var f=document.createElement('figure');f.className='video-card reveal';f.style.transitionDelay=(i%3*90)+'ms';var im=document.createElement('img');im.src='photos/'+name;im.alt='Фото работы '+(i+1);im.loading='lazy';im.addEventListener('click',function(){var d=document.getElementById('lightbox'),b2=document.getElementById('lightbox-img'),c2=document.getElementById('lightbox-caption');if(d&&b2){b2.src=im.src;b2.alt=im.alt;if(c2)c2.textContent='Фото работы '+(i+1);d.showModal()}});var cap=document.createElement('figcaption');var b=document.createElement('b');b.textContent='Фото '+(i+1);cap.appendChild(b);f.appendChild(im);f.appendChild(cap);g.appendChild(f);io.observe(f)})}
+fetch('photos.json').then(function(r){if(!r.ok)throw new Error('no json');return r.json()}).then(renderPhotos).catch(function(){renderPhotos([])});
 fetch('videos.json').then(function(r){if(!r.ok)throw new Error('no json');return r.json()}).then(renderVideos).catch(function(){renderVideos(FALLBACK_VIDEOS)});
 // Увеличение фото из галереи
 var dlg=document.getElementById('lightbox'),big=document.getElementById('lightbox-img'),cap=document.getElementById('lightbox-caption');
